@@ -42,7 +42,9 @@ ABBREVIATIONS: Final[Dict[str, str]] = {
     "lp": "LP",
     "nftoken": "NFToken",
     "unl": "UNL",
+    "uritoken": "URIToken",
     "uri": "URI",
+    "ids": "IDs",
     "xchain": "XChain",
 }
 
@@ -66,6 +68,13 @@ def _key_to_json(field: str) -> str:
     for spec_str in ABBREVIATIONS.values():
         if spec_str in field:
             field = field.replace(spec_str, spec_str.capitalize())
+
+    # Handle special cases
+    special_cases = {
+        "UriTokenId": "uritoken_id",
+    }
+    if field in special_cases:
+        return special_cases[field]
 
     return "_".join(
         [word.lower() for word in _CAMEL_TO_SNAKE_CASE_REGEX.findall(field)]

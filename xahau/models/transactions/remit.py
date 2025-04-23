@@ -63,9 +63,9 @@ class Remit(Transaction):
 
     amounts: Optional[List[AmountEntry]] = None
 
-    mint_uri_token: Optional[MintURIToken] = None
+    mint_uritoken: Optional[MintURIToken] = None
 
-    uri_token_ids: Optional[List[str]] = None
+    uritoken_ids: Optional[List[str]] = None
 
     invoice_id: Optional[str] = None  # TODO: should be a 256 bit hash
     """
@@ -96,7 +96,7 @@ class Remit(Transaction):
                 "destination": self._get_destination_error(),
                 "inform": self._get_inform_error(),
                 "amounts": self._get_amounts_error(),
-                "uri_token_ids": self._get_uri_token_ids_error(),
+                "uritoken_ids": self._get_uritoken_ids_error(),
                 "uri": self._get_uri_error(),
                 "digest": self._get_digest_error(),
                 "blob": self._get_blob_error(),
@@ -127,14 +127,14 @@ class Remit(Transaction):
                     seen.add(amount_key)
         return None
 
-    def _get_uri_token_ids_error(self: "Remit") -> Optional[str]:
-        if self.uri_token_ids is not None and len(self.uri_token_ids) < 1:
+    def _get_uritoken_ids_error(self: "Remit") -> Optional[str]:
+        if self.uritoken_ids is not None and len(self.uritoken_ids) < 1:
             return "Empty URI token IDs"
-        if self.uri_token_ids is not None and len(self.uri_token_ids) > 32:
+        if self.uritoken_ids is not None and len(self.uritoken_ids) > 32:
             return "Max URI token IDs"
-        if self.uri_token_ids is not None:
+        if self.uritoken_ids is not None:
             seen = set()
-            for token_id in self.uri_token_ids:
+            for token_id in self.uritoken_ids:
                 if not isinstance(token_id, str) or len(token_id) != 64:
                     return "Each URI token ID must be a 64-character hash256 string"
                 if token_id in seen:
@@ -154,17 +154,17 @@ class Remit(Transaction):
 
     def _get_uri_error(self: "Remit") -> Optional[str]:
         if (
-            self.mint_uri_token is not None
-            and len(self.mint_uri_token.uri) > _MAX_URI_LENGTH
+            self.mint_uritoken is not None
+            and len(self.mint_uritoken.uri) > _MAX_URI_LENGTH
         ):
             return f"Must not be longer than {_MAX_URI_LENGTH} characters"
         return None
 
     def _get_digest_error(self: "Remit") -> Optional[str]:
         if (
-            self.mint_uri_token is not None
-            and self.mint_uri_token.digest is not None
-            and len(self.mint_uri_token.digest) != _DIGEST_LENGTH
+            self.mint_uritoken is not None
+            and self.mint_uritoken.digest is not None
+            and len(self.mint_uritoken.digest) != _DIGEST_LENGTH
         ):
             return f"Must be exactly {_DIGEST_LENGTH} characters"
         return None

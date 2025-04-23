@@ -22,6 +22,7 @@ from xahau.models.transactions import (
     AuthAccount,
     CheckCreate,
     Memo,
+    Remit,
     MintURIToken,
     Payment,
     Signer,
@@ -29,6 +30,7 @@ from xahau.models.transactions import (
     SignerListSet,
     TrustSet,
     TrustSetFlag,
+    URITokenBurn,
     XChainClaim,
 )
 from xahau.models.transactions.transaction import Transaction
@@ -37,6 +39,7 @@ from xahau.models.xchain_bridge import XChainBridge
 currency = "BTC"
 value = "100"
 issuer = "r9LqNeG6qHxjeUocjvVki2XR35weJ9mZgQ"
+master = "rHb9CJAWyB4rj91VRWn96DkukG4bwdtyTh"
 amount_dict = {
     "currency": currency,
     "issuer": issuer,
@@ -751,18 +754,18 @@ class TestFromDict(TestCase):
         self.assertEqual(tx_obj.to_xrpl(), tx_json)
         self.assertEqual(Transaction.from_xrpl(tx_json), tx_obj)
 
-    def test_to_mint_uri_token(self):
-        mint_uri_token = MintURIToken(
+    def test_to_mint_uritoken(self):
+        mint_uritoken = MintURIToken(
             uri="DEADBEEF",
         )
         expected = {
             "uri": "DEADBEEF",
             "flags": 0,
         }
-        self.assertEqual(mint_uri_token.to_dict(), expected)
+        self.assertEqual(mint_uritoken.to_dict(), expected)
 
-    def test_from_mint_uri_token(self):
-        mint_uri_token = MintURIToken.from_dict(
+    def test_from_mint_uritoken(self):
+        mint_uritoken = MintURIToken.from_dict(
             {
                 "uri": "DEADBEEF",
                 "flags": 0,
@@ -772,4 +775,47 @@ class TestFromDict(TestCase):
             "uri": "DEADBEEF",
             "flags": 0,
         }
-        self.assertEqual(mint_uri_token.to_dict(), expected)
+        self.assertEqual(mint_uritoken.to_dict(), expected)
+
+    def test_to_from_xrpl_remit(self):
+        tx_obj = Remit(
+            account=account,
+            destination=master,
+            mint_uritoken=MintURIToken(
+                uri="DEADBEEF",
+            ),
+            uritoken_ids=[
+                "8F81B066ED20DAECA20DF57187767685EEF3980B228E0667A650BAF24426D3B4"
+            ],
+        )
+        tx_json = {
+            "Account": account,
+            "MintURIToken": {
+                "Flags": 0,
+                "URI": "DEADBEEF",
+            },
+            "URITokenIDs": [
+                "8F81B066ED20DAECA20DF57187767685EEF3980B228E0667A650BAF24426D3B4"
+            ],
+            "Destination": master,
+            "TransactionType": "Remit",
+            "SigningPubKey": "",
+            "Flags": 0,
+        }
+        self.assertEqual(tx_obj.to_xrpl(), tx_json)
+        self.assertEqual(Transaction.from_xrpl(tx_json), tx_obj)
+
+    def test_to_from_xrpl_uritoken_mint(self):
+        tx_obj = URITokenBurn(
+            account=account,
+            uritoken_id="8F81B066ED20DAECA20DF57187767685EEF3980B228E0667A650BAF24426D3B4",
+        )
+        tx_json = {
+            "Account": account,
+            "URITokenID": "8F81B066ED20DAECA20DF57187767685EEF3980B228E0667A650BAF24426D3B4",
+            "TransactionType": "URITokenBurn",
+            "SigningPubKey": "",
+            "Flags": 0,
+        }
+        self.assertEqual(tx_obj.to_xrpl(), tx_json)
+        self.assertEqual(Transaction.from_xrpl(tx_json), tx_obj)

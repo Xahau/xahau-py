@@ -65,37 +65,35 @@ class TestRemit(TestCase):
         tx = Remit(**transaction_dict)
         self.assertTrue(tx.is_valid())
 
-    def test_uri_token_mint(self):
+    def test_uritoken_mint(self):
         transaction_dict = {
             "account": _ACCOUNT,
             "fee": _FEE,
             "sequence": _SEQUENCE,
             "destination": _DESTINATION,
-            "mint_uri_token": MintURIToken(
-                uri=str_to_hex(_URI).upper(), digest=_DIGEST
-            ),
+            "mint_uritoken": MintURIToken(uri=str_to_hex(_URI).upper(), digest=_DIGEST),
         }
         tx = Remit(**transaction_dict)
         self.assertTrue(tx.is_valid())
 
-    def test_uri_token_ids(self):
+    def test_uritoken_ids(self):
         transaction_dict = {
             "account": _ACCOUNT,
             "fee": _FEE,
             "sequence": _SEQUENCE,
             "destination": _DESTINATION,
-            "uri_token_ids": [_URI_TOKEN_ID],
+            "uritoken_ids": [_URI_TOKEN_ID],
         }
         tx = Remit(**transaction_dict)
         self.assertTrue(tx.is_valid())
 
-    def test_bad_uri_token_ids(self):
+    def test_bad_uritoken_ids(self):
         transaction_dict = {
             "account": _ACCOUNT,
             "fee": _FEE,
             "sequence": _SEQUENCE,
             "destination": _DESTINATION,
-            "uri_token_ids": [_URI_TOKEN_ID, _URI_TOKEN_ID],
+            "uritoken_ids": [_URI_TOKEN_ID, _URI_TOKEN_ID],
         }
         with self.assertRaises(XAHLModelException):
             Remit(**transaction_dict)
@@ -107,10 +105,8 @@ class TestRemit(TestCase):
             "sequence": _SEQUENCE,
             "destination": _DESTINATION,
             "amounts": [NATIVE_AMOUNT_ENTRY, IC_AMOUNT_ENTRY],
-            "mint_uri_token": MintURIToken(
-                uri=str_to_hex(_URI).upper(), digest=_DIGEST
-            ),
-            "uri_token_ids": [_URI_TOKEN_ID],
+            "mint_uritoken": MintURIToken(uri=str_to_hex(_URI).upper(), digest=_DIGEST),
+            "uritoken_ids": [_URI_TOKEN_ID],
         }
         tx = Remit(**transaction_dict)
         self.assertTrue(tx.is_valid())
@@ -132,7 +128,7 @@ class TestRemit(TestCase):
             "fee": _FEE,
             "sequence": _SEQUENCE,
             "destination": _DESTINATION,
-            "mint_uri_token": MintURIToken(
+            "mint_uritoken": MintURIToken(
                 uri=str_to_hex(_URI).upper(), digest="DEADBEEF"
             ),
         }

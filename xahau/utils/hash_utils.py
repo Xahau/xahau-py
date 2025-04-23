@@ -7,7 +7,7 @@ from xahau.utils import str_to_hex
 
 # Constants
 HEX = 16
-BYTE_LENGTH = 32
+BYTE_LENGTH = 4
 
 # Ledger space dictionary
 ledger_spaces = {
@@ -139,7 +139,7 @@ def hash_payment_channel(address: str, dst_address: str, sequence: int) -> str:
     ).upper()
 
 
-def hash_uri_token(issuer: str, uri: str) -> str:
+def hash_uritoken(issuer: str, uri: str) -> str:
     """Compute the hash of a URIToken.
 
     Args:
