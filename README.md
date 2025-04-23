@@ -2,9 +2,9 @@
 
 # xahau-py
 
-A pure Python implementation for interacting with the [Xahau Ledger](https://xahau.org/).
+A pure Python implementation for interacting with the [Xahau Ledger](https://xahau.network/).
 
-The `xahau-py` library simplifies the hardest parts of Xahau Ledger interaction, like serialization and transaction signing. It also provides native Python methods and models for [Xahau Ledger transactions](https://xahau.org/transaction-formats.html) and core server [API](https://xahau.org/api-conventions.html) ([`rippled`](https://github.com/ripple/rippled)) objects.
+The `xahau-py` library simplifies the hardest parts of Xahau Ledger interaction, like serialization and transaction signing. It also provides native Python methods and models for [Xahau Ledger transactions](https://xrpl.org/transaction-formats.html) and core server [API](https://xrpl.org/api-conventions.html) ([`xahaud`](https://github.com/Xahau/xahaud)) objects.
 
 As an example, this is how you would use this library to send a payment on testnet:
 
@@ -71,7 +71,7 @@ The library supports [Python 3.8](https://www.python.org/downloads/) and later.
 
 ## Features
 
-Use `xahau-py` to build Python applications that leverage the [Xahau Ledger](https://xahau.org/). The library helps with all aspects of interacting with the Xahau Ledger, including:
+Use `xahau-py` to build Python applications that leverage the [Xahau Ledger](https://xahau.network/). The library helps with all aspects of interacting with the Xahau Ledger, including:
 
 * Key and wallet management
 * Serialization
@@ -106,7 +106,7 @@ client = JsonRpcClient(JSON_RPC_URL)
 
 #### `xahau.wallet`
 
-Use the [`xahau.wallet`](https://xahau-py.readthedocs.io/en/stable/source/xahau.wallet.html) module to create a wallet from a given seed or or via a [Testnet faucet](https://xahau.org/xrp-testnet-faucet.html).
+Use the [`xahau.wallet`](https://xahau-py.readthedocs.io/en/stable/source/xahau.wallet.html) module to create a wallet from a given seed or or via a [Testnet faucet](https://xahau.network/xrp-testnet-faucet.html).
 
 To create a wallet from a seed (in this case, the value generated using [`xahau.keypairs`](#xahau-keypairs)):
 
@@ -131,7 +131,7 @@ print("Classic address:", test_account)
 
 Use the [`xahau.core.keypairs`](https://xahau-py.readthedocs.io/en/stable/source/xahau.core.keypairs.html#module-xahau.core.keypairs) module to generate seeds and derive keypairs and addresses from those seed values.
 
-Here's an example of how to generate a `seed` value and derive an [Xahau Ledger "classic" address](https://xahau.org/cryptographic-keys.html#account-id-and-address) from that seed.
+Here's an example of how to generate a `seed` value and derive an [Xahau Ledger "classic" address](https://xahau.network/cryptographic-keys.html#account-id-and-address) from that seed.
 
 
 ```py
@@ -156,16 +156,16 @@ print("Store this in a secure place!")
 
 ### Serialize and sign transactions
 
-To securely submit transactions to the Xahau Ledger, you need to first serialize data from JSON and other formats into the [Xahau Ledger's canonical format](https://xahau.org/serialization.html), then to [authorize the transaction](https://xahau.org/transaction-basics.html#authorizing-transactions) by digitally [signing it](https://xahau-py.readthedocs.io/en/stable/source/xahau.core.keypairs.html?highlight=sign#xahau.core.keypairs.sign) with the account's private key. The `xahau-py` library provides several methods to simplify this process.
+To securely submit transactions to the Xahau Ledger, you need to first serialize data from JSON and other formats into the [Xahau Ledger's canonical format](https://xahau.network/serialization.html), then to [authorize the transaction](https://xahau.network/transaction-basics.html#authorizing-transactions) by digitally [signing it](https://xahau-py.readthedocs.io/en/stable/source/xahau.core.keypairs.html?highlight=sign#xahau.core.keypairs.sign) with the account's private key. The `xahau-py` library provides several methods to simplify this process.
 
 
 Use the [`xahau.transaction`](https://xahau-py.readthedocs.io/en/stable/source/xahau.transaction.html) module to sign and submit transactions. The module offers three ways to do this:
 
-* [`sign_and_submit`](https://xahau-py.readthedocs.io/en/stable/source/xahau.transaction.html#xahau.transaction.sign_and_submit) — Signs a transaction locally, then submits it to the Xahau Ledger. This method does not implement [reliable transaction submission](https://xahau.org/reliable-transaction-submission.html#reliable-transaction-submission) best practices, so only use it for development or testing purposes.
+* [`sign_and_submit`](https://xahau-py.readthedocs.io/en/stable/source/xahau.transaction.html#xahau.transaction.sign_and_submit) — Signs a transaction locally, then submits it to the Xahau Ledger. This method does not implement [reliable transaction submission](https://xahau.network/reliable-transaction-submission.html#reliable-transaction-submission) best practices, so only use it for development or testing purposes.
 
 * [`sign`](https://xahau-py.readthedocs.io/en/stable/source/xahau.transaction.html#xahau.transaction.sign) — Signs a transaction locally. This method **does  not** submit the transaction to the Xahau Ledger.
 
-* [`submit_and_wait`](https://xahau-py.readthedocs.io/en/stable/source/xahau.transaction.html#xahau.transaction.submit_and_wait) — An implementation of the [reliable transaction submission guidelines](https://xahau.org/reliable-transaction-submission.html#reliable-transaction-submission), this method submits a signed transaction to the Xahau Ledger and then verifies that it has been included in a validated ledger (or has failed to do so). Use this method to submit transactions for production purposes.
+* [`submit_and_wait`](https://xahau-py.readthedocs.io/en/stable/source/xahau.transaction.html#xahau.transaction.submit_and_wait) — An implementation of the [reliable transaction submission guidelines](https://xahau.network/reliable-transaction-submission.html#reliable-transaction-submission), this method submits a signed transaction to the Xahau Ledger and then verifies that it has been included in a validated ledger (or has failed to do so). Use this method to submit transactions for production purposes.
 
 
 ```py
@@ -178,7 +178,7 @@ current_validated_ledger = get_latest_validated_ledger_sequence(client)
 
 # prepare the transaction
 # the amount is expressed in drops, not XRP
-# see https://xahau.org/basic-data-types.html#specifying-currency-amounts
+# see https://xahau.network/basic-data-types.html#specifying-currency-amounts
 my_tx_payment = Payment(
     account=test_wallet.address,
     amount="2200000",
@@ -197,7 +197,7 @@ tx_response = submit_and_wait(my_tx_payment_signed, client)
 #### Get fee from the Xahau Ledger
 
 
-In most cases, you can specify the minimum [transaction cost](https://xahau.org/transaction-cost.html#current-transaction-cost) of `"10"` for the `fee` field unless you have a strong reason not to. But if you want to get the [current load-balanced transaction cost](https://xahau.org/transaction-cost.html#current-transaction-cost) from the network, you can use the `get_fee` function:
+In most cases, you can specify the minimum [transaction cost](https://xahau.network/transaction-cost.html#current-transaction-cost) of `"10"` for the `fee` field unless you have a strong reason not to. But if you want to get the [current load-balanced transaction cost](https://xahau.network/transaction-cost.html#current-transaction-cost) from the network, you can use the `get_fee` function:
 
 ```py
 from xahau.ledger import get_fee
@@ -215,7 +215,7 @@ from xahau.models.transactions import Payment
 from xahau.transaction import submit_and_wait, autofill_and_sign
 # prepare the transaction
 # the amount is expressed in drops, not XRP
-# see https://xahau.org/basic-data-types.html#specifying-currency-amounts
+# see https://xahau.network/basic-data-types.html#specifying-currency-amounts
 my_tx_payment = Payment(
     account=test_wallet.address,
     amount="2200000",
@@ -259,7 +259,7 @@ You can send `subscribe` and `unsubscribe` requests only using the WebSocket net
 
 ```py
 from xahau.clients import WebsocketClient
-url = "wss://s.altnet.rippletest.net/"
+url = "wss://xahau-test.net"
 from xahau.models import Subscribe, StreamParameter
 req = Subscribe(streams=[StreamParameter.LEDGER])
 # NOTE: this code will run forever without a timeout, until the process is killed
@@ -295,7 +295,7 @@ async def submit_sample_transaction():
 
     # prepare the transaction
     # the amount is expressed in drops, not XRP
-    # see https://xahau.org/basic-data-types.html#specifying-currency-amounts
+    # see https://xahau.network/basic-data-types.html#specifying-currency-amounts
     my_tx_payment = Payment(
         account=test_wallet.address,
         amount="2200000",
@@ -312,7 +312,7 @@ asyncio.run(submit_sample_transaction())
 
 ### Encode addresses
 
-Use [`xahau.core.addresscodec`](https://xahau-py.readthedocs.io/en/stable/source/xahau.core.addresscodec.html) to encode and decode addresses into and from the ["classic" and X-address formats](https://xahau.org/accounts.html#addresses).
+Use [`xahau.core.addresscodec`](https://xahau-py.readthedocs.io/en/stable/source/xahau.core.addresscodec.html) to encode and decode addresses into and from the ["classic" and X-address formats](https://xahau.network/accounts.html#addresses).
 
 ```py
 # convert classic address to x-address
@@ -328,10 +328,6 @@ print(testnet_xaddress)
 # T7QDemmxnuN7a52A62nx2fxGPWcRahLCf3qaswfrsNW9Lps
 ```
 
-## Migrating
-
-If you're currently using `xahau-py` version 1, you can use [this guide to migrate to v2](https://xahau.org/blog/2023/xahau-py-2.0-release.html).
-
 ## Contributing
 
 If you want to contribute to this project, see [CONTRIBUTING.md].
@@ -342,17 +338,13 @@ We have a low-traffic mailing list for announcements of new `xahau-py` releases.
 
 + [Subscribe to xahau-announce](https://groups.google.com/g/xahau-announce)
 
-If you're using the Xahau Ledger in production, you should run a [rippled server](https://github.com/ripple/rippled) and subscribe to the ripple-server mailing list as well.
+If you're using the Xahau Ledger in production, you should run a [xahaud server](https://github.com/Xahau/xahaud) and subscribe to the xahau-server mailing list as well.
 
-+ [Subscribe to ripple-server](https://groups.google.com/g/ripple-server)
-
-### Code Samples
-- For samples of common use cases, see the [XRPL.org Code Samples](https://xahau.org/code-samples.html) page.
-- You can also browse those samples [directly on GitHub](https://github.com/XRPLF/xrpl-dev-portal/tree/master/content/_code-samples).
++ [Subscribe to xahau-server](https://groups.google.com/g/xahau-server)
 
 ### Report an issue
 
-Experienced an issue? Report it [here](https://github.com/XRPLF/xahau-py/issues/new).
+Experienced an issue? Report it [here](https://github.com/Xahau/xahau-py/issues/new).
 
 ## License
 
