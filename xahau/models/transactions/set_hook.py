@@ -129,6 +129,9 @@ class Hook(NestedModel):
     hook_grants: Optional[List[HookGrant]] = None
     """The grants of the hook."""
 
+    fee: Optional[str] = None
+    """The fee of the hook."""
+
 
 @require_kwargs_on_init
 @dataclass(frozen=True)

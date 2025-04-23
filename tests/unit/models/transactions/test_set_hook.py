@@ -131,3 +131,23 @@ class TestSetHook(TestCase):
         )
         self.assertTrue(tx.is_valid())
         self.assertEqual(tx.to_xrpl()["Hooks"][0]["Hook"]["Flags"], 5)
+
+    def test_js_hooks(self):
+        hook = Hook(
+            create_code=_BINARY,
+            flags=[SetHookFlag.HSF_OVERRIDE, SetHookFlag.HSF_COLLECT],
+            hook_api_version=1,
+            hook_namespace=_NAMESPACE,
+            hook_on=_HOOK_ON,
+            fee="1",
+        )
+        tx = SetHook(
+            account=_ACCOUNT,
+            fee=_FEE,
+            sequence=_SEQUENCE,
+            hooks=[
+                hook,
+            ],
+        )
+        self.assertTrue(tx.is_valid())
+        self.assertEqual(tx.to_xrpl()["Hooks"][0]["Hook"]["Fee"], "1")
