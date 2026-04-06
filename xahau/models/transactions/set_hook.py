@@ -117,6 +117,9 @@ class Hook(NestedModel):
     hook_on: Optional[str] = None
     """The transactions that triggers the hook. Represented as a 256Hash"""
 
+    emit_on: Optional[str] = None
+    """The transactions that the hook can emit. Represented as a 256Hash"""
+
     hook_namespace: Optional[str] = None
     """The namespace of the hook."""
 
@@ -159,6 +162,10 @@ class SetHook(Transaction):
         for hook in self.hooks:
             if hook.hook_on is not None and not bool(HEX_REGEX.fullmatch(hook.hook_on)):
                 errors["hooks"] = "A Hook's hook_on must be a 256-bit (32-byte) "
+                "hexadecimal value."
+
+            if hook.emit_on is not None and not bool(HEX_REGEX.fullmatch(hook.emit_on)):
+                errors["hooks"] = "A Hook's emit_on must be a 256-bit (32-byte) "
                 "hexadecimal value."
 
             if hook.hook_namespace is not None and not bool(

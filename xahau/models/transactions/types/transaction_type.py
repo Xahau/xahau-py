@@ -42,6 +42,7 @@ class TransactionType(str, Enum):
     PAYMENT_CHANNEL_FUND = "PaymentChannelFund"
     REMIT = "Remit"
     SET_REGULAR_KEY = "SetRegularKey"
+    SET_REMARKS = "SetRemarks"
     SIGNER_LIST_SET = "SignerListSet"
     TICKET_CREATE = "TicketCreate"
     TRUST_SET = "TrustSet"

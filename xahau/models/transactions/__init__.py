@@ -77,6 +77,12 @@ from xahau.models.transactions.set_hook import (
     SetHookFlagInterface,
 )
 from xahau.models.transactions.set_regular_key import SetRegularKey
+from xahau.models.transactions.set_remarks import (
+    Remark,
+    SetRemarks,
+    SetRemarksFlag,
+    SetRemarksFlagInterface,
+)
 from xahau.models.transactions.signer_list_set import SignerEntry, SignerListSet
 from xahau.models.transactions.ticket_create import TicketCreate
 from xahau.models.transactions.transaction import Memo, Signer, Transaction
@@ -176,6 +182,10 @@ __all__ = [
     "SetHookFlag",
     "SetHookFlagInterface",
     "SetRegularKey",
+    "Remark",
+    "SetRemarks",
+    "SetRemarksFlag",
+    "SetRemarksFlagInterface",
     "Signer",
     "SignerEntry",
     "SignerListSet",
